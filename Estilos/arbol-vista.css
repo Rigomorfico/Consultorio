@@ -1,0 +1,16 @@
+/* Árbol de la comunidad en la portada (usa además las esferas de arbol.css) */
+.arbol-vista { text-align: center; background: #f0d9ff; border-radius: 24px; }
+.arbol-vista[hidden] { display: none; }
+.arbol-vista h2 { margin: 0; color: #8e2472; }
+.arbol-vista .vista-frase { max-width: 34rem; margin: .75rem auto 0; color: #8e2472; font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.35; }
+.vista-frase span { color: #d62f6f; }
+.vista-lienzo { max-width: 470px; margin: 1rem auto 0; }
+.vista-pino { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 96%; animation: vista-mecer 6s ease-in-out infinite; }
+.arbol-vista .esfera { animation: vista-tintineo 3.2s ease-in-out infinite; }
+.arbol-vista .vista-nombre { margin: .5rem 0 0; min-height: 1.6em; color: #6b1655; font-weight: 700; }
+.arbol-vista .vista-total { margin: 0 0 1rem; color: #6b1655; }
+@keyframes vista-mecer { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes vista-tintineo { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .vista-pino, .arbol-vista .esfera { animation: none; }
+}

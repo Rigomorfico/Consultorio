@@ -298,6 +298,24 @@
         </div>
       </div>
     </section>
+    <!-- Árbol de la comunidad (solo lectura). Aparece en temporada y si el servidor responde. -->
+    <section class="section arbol-vista" id="arbol-portada" aria-labelledby="arbol-portada-titulo" hidden>
+      <h2 id="arbol-portada-titulo">El árbol de nuestra comunidad</h2>
+      <p class="vista-frase">Les deseamos una feliz Navidad y próximo Año Nuevo.<br>Gracias por ser parte de este consultorio&nbsp;<span aria-label="con cariño" role="img">♥</span></p>
+      <div class="vista-lienzo"></div>
+      <div class="arbol-paginas" hidden>
+        <button type="button" aria-label="Ver el pino anterior">❮</button>
+        <span></span>
+        <button type="button" aria-label="Ver el siguiente pino">❯</button>
+      </div>
+      <p class="vista-nombre" aria-live="polite"></p>
+      <p class="vista-total"></p>
+      <a class="button" href="arbol.html">Colgar mi esfera</a>
+    </section>
+    <link rel="stylesheet" href="Estilos/arbol.css">
+    <link rel="stylesheet" href="Estilos/arbol-vista.css">
+    <script src="Javascript/arbol-comun.js" defer></script>
+    <script src="Javascript/arbol-vista.js" defer></script>
     <section class="section">
       <p class="eyebrow">Acompañamiento profesional</p>
       <h2>Atención centrada en la persona</h2>
