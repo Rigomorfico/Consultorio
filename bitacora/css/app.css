@@ -288,3 +288,10 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
     .update-banner { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); gap: 8px; padding: 10px; }
     .update-banner p { max-width: 150px; line-height: 1.4; }
 }
+
+/* ---------- Recordatorios ---------- */
+.avisos-status { margin-bottom: 10px; color: #645472; font-size: 12px; line-height: 1.5; }
+.avisos-status.is-on { color: #2f6b45; }
+.avisos-status.is-warn { color: #8a5a1c; }
+.avisos-lead { margin-bottom: 10px; }
+.avisos-actions { display: flex; flex-wrap: wrap; gap: 6px; }

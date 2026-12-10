@@ -2,3 +2,6 @@ wrangler.jsonc
 .assetsignore
 README.md
 server.js
+worker
+node_modules
+.wrangler

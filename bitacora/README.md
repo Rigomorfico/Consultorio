@@ -1,7 +1,25 @@
 # Bitácora — Consultorio Psicológico
 
-App web instalable (PWA) que funciona sin conexión. Las fichas y sus archivos se guardan
-**solo en el dispositivo** (IndexedDB); no hay servidor ni base de datos en la nube.
+Agenda semanal instalable (PWA) que funciona sin conexión: fichas de cita (paciente, tipo de
+consulta, día, hora y color) que se arrastran por la cuadrícula. Las fichas se guardan
+**solo en el dispositivo** (IndexedDB).
+
+## Recordatorios (avisos en el celular)
+
+El Worker `bitacora` además atiende `/api/avisos` ([worker/index.js](worker/index.js)):
+
+- Cada celular que activa los avisos tiene un *Durable Object* propio (almacenamiento incluido en
+  Cloudflare, sin base de datos aparte) con su suscripción push y las **horas** de sus avisos.
+  Una alarma lo despierta a la hora exacta y envía el aviso (Web Push, [worker/webpush.js](worker/webpush.js)).
+- **Al servidor nunca viajan nombres ni tipo de consulta**, solo fecha y hora. El Service Worker
+  del celular busca la ficha en IndexedDB y arma el aviso: *"10:00 · Ana López — Seguimiento, en 30 minutos"*.
+- Anticipación configurable en la app (10 min a 1 día). Cada cambio en la agenda reprograma los avisos.
+- En iPhone requiere iOS 16.4+ y la app **instalada** en la pantalla de inicio.
+
+**Configuración (una sola vez):** en el Worker `bitacora` → *Settings → Variables and Secrets → Add* →
+tipo **Secret**, nombre `VAPID_PRIVATE_KEY`, valor = la llave privada VAPID (no está en el repo).
+La llave pública ya está en `wrangler.jsonc`. Si se cambia el par de llaves, cada celular debe
+desactivar y volver a activar los avisos.
 
 Vive dentro del repositorio del sitio (`Consultorio-1/bitacora/`) y se publica en su
 **propio subdominio** con un segundo proyecto de Cloudflare Pages conectado al mismo repo de GitHub.

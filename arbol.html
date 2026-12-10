@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cuelga tu esfera en el árbol navideño de nuestra comunidad.">
+  <title>El árbol de nuestra comunidad | Psicóloga Mileidy García</title>
+  <link rel="icon" href="Imagenes/icono.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+  <link rel="stylesheet" href="Estilos/sitio.css">
+  <link rel="stylesheet" href="Estilos/arbol.css">
+  <script src="Javascript/sitio.js" defer></script>
+  <script src="Javascript/arbol.js" defer></script>
+  <script src="Javascript/seguridad.js"></script>
+</head>
+<body class="nv-pagina">
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><img src="Imagenes/logotxt.png" alt="Psicóloga Mileidy García"></a><nav class="nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="atencion.html">Atención</a><a href="enfoque.html">Enfoque</a><a href="contacto.html">Contacto</a></nav></div></header>
+<main class="arbol-main">
+  <div class="arbol-intro">
+    <h1>El árbol de nuestra comunidad</h1>
+    <p>Esta Navidad lo decoramos entre todos. Prepara tu esfera y cuélgala en el lugar que más te guste.</p>
+  </div>
+
+  <div class="arbol-layout">
+    <section class="arbol-escena" aria-label="Pino navideño con las esferas de la comunidad">
+      <svg id="pino" viewBox="0 0 600 760" role="img" aria-labelledby="pino-titulo">
+        <title id="pino-titulo">Pino rosa decorado con esferas</title>
+        <defs>
+          <linearGradient id="g-pino" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff9fd0"/><stop offset="1" stop-color="#ee5fa9"/>
+          </linearGradient>
+          <radialGradient id="g-brillo" cx=".34" cy=".28" r=".75">
+            <stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+          </radialGradient>
+        </defs>
+        <rect x="270" y="655" width="60" height="75" rx="8" fill="#7a4a3a"/>
+        <ellipse cx="300" cy="730" rx="190" ry="20" fill="#c9a2e0" opacity=".55"/>
+        <path fill="url(#g-pino)" stroke="#d94d95" stroke-width="3" stroke-linejoin="round"
+          d="M300 62 Q332 128 392 184 Q362 190 345 182 Q378 250 444 304 Q410 312 388 302 Q428 380 504 438 Q466 448 440 436 Q486 522 566 590 Q520 604 494 590 Q520 636 582 668 Q500 704 430 676 Q370 712 300 682 Q230 712 170 676 Q100 704 18 668 Q80 636 106 590 Q80 604 34 590 Q114 522 160 436 Q134 448 96 438 Q172 380 212 302 Q190 312 156 304 Q222 250 255 182 Q238 190 208 184 Q268 128 300 62Z"/>
+        <path class="arbol-guirnalda" d="M244 190 Q310 236 372 196 M182 318 Q305 392 424 326 M128 450 Q300 548 478 458 M80 590 Q300 700 524 596"/>
+        <path class="arbol-estrella" d="M300 12 L314 46 L350 49 L322 72 L331 107 L300 88 L269 107 L278 72 L250 49 L286 46Z"/>
+        <g id="huecos"></g>
+        <g id="esferas"></g>
+        <g class="arbol-regalos" aria-hidden="true">
+          <g transform="translate(60 706) scale(.7)"><rect width="76" height="54" rx="5" fill="#a83f8f"/><rect x="32" width="12" height="54" fill="#ffd1ec"/><path d="M38 0 Q18 -24 12 -8 Q16 2 38 0 Q58 -24 64 -8 Q60 2 38 0" fill="#ffd1ec"/></g>
+          <g transform="translate(130 718) scale(.7)"><rect width="62" height="40" rx="5" fill="#d62f2f"/><rect x="26" width="10" height="40" fill="#ffd34d"/></g>
+          <g transform="translate(468 710) scale(.7)"><rect width="88" height="50" rx="5" fill="#7b2cbf"/><rect x="38" width="12" height="50" fill="#e4bdfb"/><path d="M44 0 Q24 -22 18 -8 Q22 2 44 0 Q64 -22 70 -8 Q66 2 44 0" fill="#e4bdfb"/></g>
+        </g>
+      </svg>
+      <div id="bandeja" class="arbol-bandeja" tabindex="-1" hidden>
+        <button type="button" id="mi-bola" class="arbol-bola" aria-label="Tu esfera: arrástrala a un lugar libre del pino"></button>
+        <div>
+          <strong>Arrástrala o toca un lugar <span aria-hidden="true">＋</span></strong>
+          <span>Se guarda al soltarla y ya no se puede mover.</span>
+          <button type="button" id="cambiar" class="arbol-enlace">Cambiar nombre o color</button>
+        </div>
+      </div>
+      <div id="verificacion" class="arbol-verificacion"></div>
+      <div class="arbol-paginas">
+        <button type="button" id="pino-ant" aria-label="Ver el pino anterior">❮</button>
+        <span id="pino-numero" aria-live="polite"></span>
+        <button type="button" id="pino-sig" aria-label="Ver el siguiente pino">❯</button>
+      </div>
+      <p id="elegida" class="arbol-elegida" aria-live="polite">Toca una esfera para ver su nombre.</p>
+    </section>
+
+    <aside class="arbol-panel">
+      <form id="form-esfera" class="arbol-card" novalidate>
+        <h2>Cuelga tu esfera</h2>
+        <label for="apodo">Tu nombre o apodo</label>
+        <input id="apodo" name="apodo" maxlength="15" autocomplete="off" placeholder="Ej. Sofi" aria-describedby="apodo-aviso apodo-error">
+        <p id="apodo-aviso" class="arbol-nota">👀 Todos podrán verlo. No pongas apellidos. Se borra al terminar la temporada.</p>
+        <p id="apodo-error" class="arbol-error" role="alert"></p>
+        <fieldset>
+          <legend>Color de tu esfera</legend>
+          <div id="colores" class="arbol-colores"></div>
+        </fieldset>
+        <button type="submit" class="arbol-boton">Preparar mi esfera 🎄</button>
+      </form>
+      <div id="cerrado" class="arbol-card" hidden>
+        <h2>El árbol ya está completo</h2>
+        <p>Gracias a todas las personas que lo decoraron. ¡Nos vemos la próxima Navidad!</p>
+      </div>
+      <div id="gracias" class="arbol-card" tabindex="-1" hidden>
+        <h2>¡Gracias por decorar!</h2>
+        <p id="gracias-texto"></p>
+        <button type="button" id="ver-mia" class="arbol-boton">Ver mi esfera ✨</button>
+      </div>
+      <p class="arbol-total" id="total"></p>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="footer-wrap"><div><strong>Psicóloga Mileidy García</strong><br>Cédula profesional 14092227</div><div>C. Tabachín 340, Col. Los Sauces, Tepic, Nayarit<br><a href="tel:+523114451806">311 445 1806</a></div></div></footer>
+</body>
+</html>

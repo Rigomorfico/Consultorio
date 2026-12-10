@@ -14,3 +14,8 @@ node_modules/
 Imagenes/Nov1.jpeg
 Imagenes/Nov2.jpeg
 Imagenes/Nov2.png
+
+# Cloudflare Workers: secretos locales y caché de wrangler (nunca subir)
+.dev.vars
+.dev.vars.*
+.wrangler/

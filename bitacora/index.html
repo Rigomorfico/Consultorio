@@ -18,6 +18,7 @@
     <meta name="format-detection" content="telephone=no">
     <link rel="stylesheet" href="css/app.css">
     <script src="js/database.js" defer></script>
+    <script src="js/avisos.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -63,6 +64,26 @@
                         <option value="all">Toda la semana</option>
                     </select>
                 </label>
+            </section>
+
+            <section class="panel" aria-labelledby="avisos-title">
+                <p id="avisos-title" class="eyebrow">RECORDATORIOS</p>
+                <p id="avisos-status" class="avisos-status">Recibe un aviso en este celular antes de cada cita.</p>
+                <label class="mini-field avisos-lead">Avisarme
+                    <select id="avisos-lead">
+                        <option value="10">10 minutos antes</option>
+                        <option value="15">15 minutos antes</option>
+                        <option value="30" selected>30 minutos antes</option>
+                        <option value="60">1 hora antes</option>
+                        <option value="120">2 horas antes</option>
+                        <option value="1440">1 día antes</option>
+                    </select>
+                </label>
+                <div class="avisos-actions">
+                    <button id="avisos-enable" class="button button-primary button-small" type="button">Activar avisos</button>
+                    <button id="avisos-test" class="button button-secondary button-small" type="button" hidden>Enviar prueba</button>
+                    <button id="avisos-disable" class="button button-quiet button-small" type="button" hidden>Desactivar</button>
+                </div>
             </section>
 
             <section class="panel panel-soft" aria-label="Privacidad y respaldo">

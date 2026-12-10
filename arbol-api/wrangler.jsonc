@@ -1,0 +1,23 @@
+// Worker "arbol": guarda las esferas del árbol navideño en psicologamileidygarcia.com/api/arbol.
+// El sitio principal no cambia: este Worker solo atiende esa ruta.
+{
+  "name": "arbol",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "psicologamileidygarcia.com/api/arbol*", "zone_name": "psicologamileidygarcia.com" }],
+  "durable_objects": {
+    "bindings": [{ "name": "ARBOL", "class_name": "Arbol" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Arbol"] }],
+  "vars": {
+    // Para otra Navidad: cambiar la temporada (empieza un árbol vacío) y las dos fechas.
+    "TEMPORADA": "navidad-2026",
+    "CIERRA": "2027-01-07T00:00:00-07:00", // desde aquí ya no se cuelgan esferas (6 de enero incluido)
+    "BORRA": "2027-02-01T00:00:00-07:00",  // se borran todos los datos
+    // Llave pública de Turnstile (antirrobots). Vacía = sin verificación.
+    "TURNSTILE_SITE_KEY": ""
+  }
+  // Secretos (en Cloudflare, nunca en el repositorio): CLAVE_ADMIN y TURNSTILE_SECRET
+}

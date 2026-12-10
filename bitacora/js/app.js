@@ -312,6 +312,8 @@
         rebuildSlotMap();
         renderDatalists();
         render();
+        // Cualquier cambio en la agenda reprograma los recordatorios del servidor.
+        if (window.Avisos) window.Avisos.changed();
     }
 
     // ---------- Diálogo de ficha ----------
@@ -912,6 +914,7 @@
                 showNotice(`No se pudo consultar el espacio usado: ${error.message}`, true);
             }
             registerServiceWorker();
+            if (window.Avisos) window.Avisos.init(() => appointments);
         } catch (error) {
             showNotice(`No se pudo iniciar el almacenamiento local: ${error.message}`, true);
         }

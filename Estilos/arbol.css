@@ -1,0 +1,80 @@
+/* El árbol de nuestra comunidad (Navidad). Colores tomados de Imagenes/banner.jpeg */
+.nv-pagina { background: #f0d9ff; animation: none; }
+.arbol-main { max-width: 1040px; margin: 0 auto; padding: 1.25rem var(--pad) var(--space-section); }
+.arbol-intro { text-align: center; color: #8e2472; }
+.arbol-intro h1 { margin: 0; font-family: 'Dancing Script', cursive; font-size: clamp(2.1rem, 7vw, 3.4rem); line-height: 1.15; }
+.arbol-intro p { margin: .4rem auto 1.5rem; max-width: 34rem; }
+
+.arbol-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.arbol-escena { text-align: center; }
+#pino { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; overflow: visible; }
+.arbol-guirnalda { fill: none; stroke: #fff2c2; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 22; animation: arbol-luces 1.8s ease-in-out infinite; }
+.arbol-estrella { fill: #ffe27a; stroke: #fff; stroke-width: 4; stroke-linejoin: round; filter: drop-shadow(0 0 12px #fff3a8); }
+
+.esfera { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: top center; }
+.esfera .etiqueta { fill: #fff; opacity: .95; }
+.esfera text { fill: #6b1655; font: 700 13px Arial, Helvetica, sans-serif; text-anchor: middle; }
+.esfera:hover .bola, .esfera:focus-visible .bola, .esfera.activa .bola { stroke: #fff; stroke-width: 5; }
+.esfera.mia .etiqueta { fill: #ffd34d; }
+.esfera.nueva { animation: arbol-colgar 1.4s ease-out; }
+.esfera.activa { animation: arbol-mecer 1.2s ease-in-out; }
+
+/* Colocar la esfera: lugares libres, bandeja y esfera que sigue al dedo */
+.hueco { cursor: pointer; outline: none; }
+.hueco .toque { fill: transparent; }
+.hueco .marca { fill: rgba(255,255,255,.22); stroke: #fff; stroke-width: 2.5; stroke-dasharray: 6 5; }
+.hueco text { fill: #fff; font: 700 24px Arial, Helvetica, sans-serif; text-anchor: middle; pointer-events: none; }
+.hueco:hover .marca, .hueco:focus-visible .marca, .hueco.cerca .marca { fill: #ffd34d; stroke: #8e2472; stroke-dasharray: none; }
+/* --encabezado lo calcula arbol.js: así el pino entero y la bandeja caben bajo el menú fijo */
+.arbol-escena { scroll-margin-top: var(--encabezado, 90px); }
+.colocando #pino { max-height: calc(100vh - var(--encabezado, 90px) - 135px); max-height: calc(100dvh - var(--encabezado, 90px) - 135px); }
+.arbol-bandeja { position: sticky; bottom: 8px; z-index: 5; display: flex; align-items: center; gap: .9rem; max-width: 460px; margin: .5rem auto 0; padding: .7rem .9rem; text-align: left; line-height: 1.35; background: #fff; border: 2px solid #f45fa8; border-radius: 18px; box-shadow: 0 10px 26px rgba(142,36,114,.3); }
+.arbol-bandeja[hidden] { display: none; }
+.arbol-bandeja strong, .arbol-bandeja span { display: block; color: #6b1655; font-size: .92rem; }
+.arbol-bandeja strong span { display: inline; }
+.arbol-bandeja .arbol-enlace { margin: .2rem 0 0; padding: 0; }
+.arbol-bola { flex: 0 0 auto; width: 64px; height: 64px; border: 3px solid #fff; border-radius: 50%; color: #fff; font: 700 1.5rem Arial, Helvetica, sans-serif; cursor: grab; box-shadow: 0 6px 14px rgba(0,0,0,.3);
+  background-image: radial-gradient(circle at 34% 28%, rgba(255,255,255,.75), transparent 42%);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; animation: arbol-llamar 1.8s ease-in-out infinite; }
+.arbol-bola.fantasma { position: fixed; z-index: 2000; margin: 0; pointer-events: none; cursor: grabbing; transform: translate(-50%, -50%) scale(1.1); animation: none; }
+.arbol-bola.origen { opacity: .3; animation: none; }
+
+.arbol-verificacion { display: flex; justify-content: center; margin-top: .5rem; }
+.arbol-paginas { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .75rem; color: #8e2472; font-weight: 700; }
+.arbol-paginas[hidden] { display: none; }
+.arbol-paginas button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #8e2472; background: #fff; color: #8e2472; cursor: pointer; }
+.arbol-paginas button:disabled { opacity: .35; cursor: default; }
+.arbol-elegida { margin: .5rem 0 0; color: #6b1655; min-height: 1.6em; }
+
+.arbol-panel { position: sticky; top: 1rem; }
+.arbol-card { background: #fff; border: 2px solid #f45fa8; border-radius: 20px; padding: 1.25rem; box-shadow: 0 12px 30px rgba(142,36,114,.18); }
+.arbol-card[hidden] { display: none; }
+.arbol-card h2 { margin: 0 0 .75rem; color: #8e2472; font-size: 1.35rem; }
+.arbol-card label, .arbol-card legend { font-weight: 700; padding: 0; }
+.arbol-card input[type="text"], #apodo { width: 100%; padding: .75rem .9rem; border: 2px solid #e4bdfb; border-radius: 12px; font: inherit; }
+#apodo:focus { border-color: #8e2472; outline: none; }
+.arbol-card fieldset { border: 0; padding: 0; margin: .5rem 0 1rem; }
+.arbol-nota { margin: .4rem 0 0; font-size: .85rem; color: var(--muted); }
+.arbol-error { margin: .25rem 0 0; font-size: .85rem; font-weight: 700; color: #b3261e; min-height: 1.2em; }
+.arbol-colores { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+.arbol-colores input { position: absolute; opacity: 0; }
+.arbol-colores span { display: block; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 3px solid #fff; box-shadow: 0 0 0 1px #d9c2e8; background-image: radial-gradient(circle at 34% 28%, rgba(255,255,255,.7), transparent 40%); }
+.arbol-colores input:checked + span { box-shadow: 0 0 0 3px #8e2472; transform: scale(1.1); }
+.arbol-colores input:focus-visible + span { outline: 3px solid #2f8f55; outline-offset: 3px; }
+.arbol-boton { width: 100%; padding: .85rem 1rem; border: 0; border-radius: 999px; background: linear-gradient(180deg, #e0453f, #bd1f2d); box-shadow: 0 5px 0 #7c0f1b; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.arbol-boton:active { transform: translateY(3px); box-shadow: 0 2px 0 #7c0f1b; }
+.arbol-enlace { display: block; margin: 1rem auto 0; border: 0; background: none; color: #8e2472; font: inherit; font-size: .85rem; text-decoration: underline dotted; cursor: pointer; }
+.arbol-total { text-align: center; color: #8e2472; font-weight: 700; }
+
+@media (max-width: 800px) {
+  .arbol-layout { grid-template-columns: minmax(0, 1fr); }
+  .arbol-panel { position: static; }
+}
+
+@keyframes arbol-llamar { 50% { transform: translateY(-6px); } }
+@keyframes arbol-luces { 50% { opacity: .4; } }
+@keyframes arbol-colgar { 0% { opacity: 0; transform: translateY(-40px) scale(1.7); } 35% { opacity: 1; transform: none; } 50% { transform: rotate(14deg); } 65% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } }
+@keyframes arbol-mecer { 25% { transform: rotate(12deg); } 50% { transform: rotate(-9deg); } 75% { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .arbol-guirnalda, .esfera.nueva, .esfera.activa, .arbol-bola { animation: none; }
+}
